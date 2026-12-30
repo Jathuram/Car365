@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340">
+  <defs>
+    <linearGradient id="paint5" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#1F2937"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="glass5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="shadow5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.28"/>
+      <stop offset="68%" stop-color="#0F172A" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="342" cy="296" rx="255" ry="19" fill="url(#shadow5)"/>
+  <path d="M108 258 L112 214 C114 202 126 194 148 190 L212 182 L262 134 C272 126 286 122 304 122 L494 122 C514 122 528 134 538 156 L556 196 L568 206 C574 212 576 222 574 246 L566 258 Z" fill="url(#paint5)" stroke="#030712" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M234 182 L274 138 L374 138 L374 182 Z" fill="url(#glass5)" opacity="0.92"/>
+  <path d="M388 138 L490 138 C504 138 514 146 522 166 L528 182 L388 182 Z" fill="url(#glass5)" opacity="0.92"/>
+  <path d="M134 214 L544 214" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M108 214 L138 210 L134 224 L106 226 Z" fill="#FEF08A" opacity="0.92"/>
+  <path d="M554 206 L574 214 L570 226 L548 222 Z" fill="#EF4444" opacity="0.9"/>
+  <circle cx="204" cy="260" r="44" fill="#18181B" stroke="#09090B" stroke-width="3"/>
+  <circle cx="204" cy="260" r="24" fill="#E4E4E7" stroke="#52525B" stroke-width="2"/>
+  <circle cx="204" cy="260" r="9" fill="#27272A"/>
+  <circle cx="486" cy="260" r="44" fill="#18181B" stroke="#09090B" stroke-width="3"/>
+  <circle cx="486" cy="260" r="24" fill="#E4E4E7" stroke="#52525B" stroke-width="2"/>
+  <circle cx="486" cy="260" r="9" fill="#27272A"/>
+</svg>

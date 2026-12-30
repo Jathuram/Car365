@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /customer/
+Disallow: /driver/
+Sitemap: http://127.0.0.1:8010/sitemap.xml

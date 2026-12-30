@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" width="680" height="380">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#181D23"/>
+      <stop offset="100%" stop-color="#11151B"/>
+    </linearGradient>
+  </defs>
+  <rect width="680" height="380" fill="url(#g)"/>
+  <circle cx="620" cy="340" r="180" fill="#E5E7EB" opacity="0.12"/>
+  <circle cx="60" cy="40" r="120" fill="#FFFFFF" opacity="0.06"/>
+  <ellipse cx="340" cy="292" rx="220" ry="18" fill="#000000" opacity="0.35"/>
+  <path d="M110 265 L145 218 L242 168 L420 168 L502 215 L568 228 L568 265 Z" fill="#F8FAFC" opacity="0.95"/><path d="M250 180 L335 180 L335 214 L182 214 Z" fill="#181D23" opacity="0.72"/><path d="M348 180 L414 180 L472 214 L348 214 Z" fill="#181D23" opacity="0.72"/>
+  <circle cx="205" cy="272" r="36" fill="#1E293B" stroke="#E2E8F0" stroke-width="5"/>
+  <circle cx="205" cy="272" r="16" fill="#E5E7EB"/>
+  <circle cx="475" cy="272" r="36" fill="#1E293B" stroke="#E2E8F0" stroke-width="5"/>
+  <circle cx="475" cy="272" r="16" fill="#E5E7EB"/>
+  <rect x="30" y="26" width="12" height="36" rx="4" fill="#E5E7EB"/>
+  <text x="54" y="51" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">CeylonDrive</text>
+  
+  <text x="340" y="346" font-family="Arial, sans-serif" font-size="13" letter-spacing="2" fill="#CBD5E1" text-anchor="middle">CEYLONDRIVE FLEET • VERIFIED &amp; INSURED</text>
+</svg>

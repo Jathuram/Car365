@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Crisp full-bleed rounded white tile for maximum contrast on dark & light browser tabs -->
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+  <!-- Signature Car365 red right swoosh -->
+  <path d="M46 11C57 14 62 28 57 44C54 52 48 56 42 58C49 52 53 43 54 33C55 22 52 15 46 11Z" fill="#DC1414"/>
+  <!-- Bold Car365 sleek sports coupe roofline in deep navy -->
+  <path d="M7 27C10 20 17 17 24 14C30 11 38 11 45 15L53 22C55 23.5 55 26 53 27L46 27C43 22 39 18 32 18C24 18 18 22 14 27Z" fill="#0A1F38"/>
+  <path d="M22 18.5C27 16 34 15.8 40 18.5L45 23H19Z" fill="#FFFFFF"/>
+  <!-- Oversized ultra-bold "365" filling bottom 60% for crystal-clear 16x16 tab visibility -->
+  <text x="29" y="53" text-anchor="middle" font-family="Arial Black, Impact, Inter, sans-serif" font-weight="900" font-style="italic" font-size="27" letter-spacing="-1.5" fill="#DC1414">365</text>
+  <!-- Subtle navy underline bar -->
+  <rect x="8" y="56" width="40" height="3.2" rx="1.6" fill="#0A1F38"/>
+</svg>
