@@ -25,6 +25,18 @@ class WebsiteCmsSeeder extends Seeder
             ['key' => 'dest_galle', 'title' => 'Galle Dutch Fort Coast', 'alt' => 'Galle heritage coast, Sri Lanka', 'category' => 'destinations', 'path' => 'images/site/destinations/galle.webp'],
             ['key' => 'dest_nuwara', 'title' => 'Nuwara Eliya Tea Plantations', 'alt' => 'Nuwara Eliya tea estate hills, Sri Lanka', 'category' => 'destinations', 'path' => 'images/site/destinations/nuwara-eliya.webp'],
             ['key' => 'dest_sigiriya', 'title' => 'Sigiriya Lion Rock', 'alt' => 'Sigiriya rock fortress, Sri Lanka', 'category' => 'destinations', 'path' => 'images/site/destinations/sigiriya.webp'],
+            ['key' => 'veh_aqua', 'title' => 'Toyota Aqua Hybrid', 'alt' => 'Toyota Aqua Hybrid rental car', 'category' => 'vehicles', 'path' => 'images/site/vehicles/toyota-aqua-hybrid.webp'],
+            ['key' => 'veh_wagonr', 'title' => 'Suzuki Wagon R FZ', 'alt' => 'Suzuki Wagon R FZ economy hybrid car', 'category' => 'vehicles', 'path' => 'images/site/vehicles/suzuki-wagon-r-fz.webp'],
+            ['key' => 'veh_axio', 'title' => 'Toyota Corolla Axio', 'alt' => 'Toyota Corolla Axio sedan', 'category' => 'vehicles', 'path' => 'images/site/vehicles/toyota-corolla-axio.webp'],
+            ['key' => 'veh_civic', 'title' => 'Honda Civic RS Turbo', 'alt' => 'Honda Civic RS Turbo sedan', 'category' => 'vehicles', 'path' => 'images/site/vehicles/honda-civic-rs-turbo.webp'],
+            ['key' => 'veh_prado', 'title' => 'Toyota Land Cruiser Prado', 'alt' => 'Toyota Land Cruiser Prado 4x4 SUV', 'category' => 'vehicles', 'path' => 'images/site/vehicles/toyota-land-cruiser-prado.webp'],
+            ['key' => 'veh_chr', 'title' => 'Toyota CHR GT Turbo', 'alt' => 'Toyota C-HR GT Turbo crossover SUV', 'category' => 'vehicles', 'path' => 'images/site/vehicles/toyota-chr-gt-turbo.webp'],
+            ['key' => 'veh_kdh', 'title' => 'Toyota KDH Highroof', 'alt' => 'Toyota HiAce KDH Highroof 14-seat van', 'category' => 'vehicles', 'path' => 'images/site/vehicles/toyota-kdh-highroof.webp'],
+            ['key' => 'veh_e200', 'title' => 'Mercedes-Benz E200 AMG', 'alt' => 'Mercedes-Benz E200 AMG luxury sedan', 'category' => 'vehicles', 'path' => 'images/site/vehicles/mercedes-benz-e200-amg.webp'],
+            ['key' => 'veh_axia', 'title' => 'Perodua Axia G', 'alt' => 'Perodua Axia G compact hatchback', 'category' => 'vehicles', 'path' => 'images/site/vehicles/perodua-axia-g.webp'],
+            ['key' => 'veh_xtrail', 'title' => 'Nissan X-Trail Hybrid', 'alt' => 'Nissan X-Trail Hybrid SUV', 'category' => 'vehicles', 'path' => 'images/site/vehicles/nissan-x-trail-hybrid.webp'],
+            ['key' => 'veh_vezel', 'title' => 'Honda Vezel RS Sensing', 'alt' => 'Honda Vezel RS Sensing hybrid crossover', 'category' => 'vehicles', 'path' => 'images/site/vehicles/honda-vezel-rs-sensing.webp'],
+            ['key' => 'veh_montero', 'title' => 'Mitsubishi Montero Sport', 'alt' => 'Mitsubishi Montero Sport 7-seat SUV', 'category' => 'vehicles', 'path' => 'images/site/vehicles/mitsubishi-montero-sport.webp'],
         ];
 
         $assetIds = [];

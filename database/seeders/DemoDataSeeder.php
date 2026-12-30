@@ -114,7 +114,9 @@ class DemoDataSeeder extends Seeder
         if (!is_dir($imgDir)) {
             mkdir($imgDir, 0755, true);
         }
-        $this->generatePlaceholderSvg(public_path('images/vehicle-placeholder.svg'), 'CeylonDrive', '#14213D', '#FCA311', 'sedan');
+        if (!file_exists(public_path('images/vehicle-placeholder.svg'))) {
+            $this->generatePlaceholderSvg(public_path('images/vehicle-placeholder.svg'), 'CeylonDrive', '#14213D', '#FCA311', 'sedan');
+        }
 
         // 3. Categories & Fleet (12 vehicles)
         $cats = VehicleCategory::pluck('id', 'slug');
@@ -135,8 +137,15 @@ class DemoDataSeeder extends Seeder
 
         $vehicles = [];
         foreach ($vehicleData as $i => $v) {
-            $slug = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $v['name'])) . '-' . ($i + 1) . '.svg';
-            $this->generatePlaceholderSvg(public_path('images/vehicles/' . $slug), $v['name'], $v['tint'], '#FCA311', $v['shape'], $v['reg']);
+            $slugName = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $v['name']));
+            $realWebp = 'images/site/vehicles/' . $slugName . '.webp';
+            if (file_exists(public_path($realWebp))) {
+                $primaryImagePath = $realWebp;
+            } else {
+                $svgSlug = $slugName . '-' . ($i + 1) . '.svg';
+                $this->generatePlaceholderSvg(public_path('images/vehicles/' . $svgSlug), $v['name'], $v['tint'], '#FCA311', $v['shape'], $v['reg']);
+                $primaryImagePath = 'images/vehicles/' . $svgSlug;
+            }
 
             $veh = Vehicle::create([
                 'branch_id' => $v['branch']->id,
@@ -175,8 +184,8 @@ class DemoDataSeeder extends Seeder
                 'primary_image' => null,
                 'features' => 'Air Conditioning, Bluetooth Audio, Reverse Camera, Airbags, USB Charging, ABS Brakes',
             ]);
-            // Store relative path directly accessible via asset('images/vehicles/...')
-            $veh->update(['primary_image' => 'images/vehicles/' . $slug]);
+            // Store relative path directly accessible via asset(...)
+            $veh->update(['primary_image' => $primaryImagePath]);
             $vehicles[] = $veh;
 
             MaintenanceSchedule::create([

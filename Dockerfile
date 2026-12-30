@@ -35,17 +35,26 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         zip \
         intl \
         opcache \
-    && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
+
+# Enforce a single Apache MPM (mpm_prefork required by mod_php) and enable rewrite/headers
+RUN (a2dismod -f mpm_event mpm_worker || true) \
+    && find /etc/apache2/mods-enabled -maxdepth 1 -name 'mpm_*' ! -name 'mpm_prefork.*' -delete \
+    && a2enmod mpm_prefork rewrite headers
 
 # Install Composer 2
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Point Apache DocumentRoot to /var/www/html/public
+# Point Apache DocumentRoot to /var/www/html/public, set ServerName, ensure FollowSymLinks, and validate single-MPM config
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
-    && sed -ri -e 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+    && sed -ri -e 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
+    && printf 'ServerName localhost\n<Directory /var/www/html/public>\n    Options +FollowSymLinks -Indexes\n    AllowOverride All\n    Require all granted\n</Directory>\n' > /etc/apache2/conf-available/car365-public.conf \
+    && a2enconf car365-public \
+    && apache2ctl configtest \
+    && [ "$(apache2ctl -M 2>/dev/null | grep -c 'mpm_.*_module')" -eq 1 ] \
+    && apache2ctl -M 2>/dev/null | grep -q 'mpm_prefork_module'
 
 # PHP upload & production limits
 RUN { \

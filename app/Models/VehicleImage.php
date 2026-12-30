@@ -18,8 +18,17 @@ class VehicleImage extends Model
 
     public function getUrlAttribute(): string
     {
-        return str_starts_with($this->path, 'http')
-            ? $this->path
-            : asset('storage/' . ltrim($this->path, '/'));
+        $path = trim((string) $this->path);
+        if (preg_match('#^https?://(localhost|127\.0\.0\.1)(:\d+)?/(.*)$#i', $path, $m)) {
+            $path = ltrim($m[3], '/');
+        }
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+        if (str_starts_with($path, 'images/') || str_starts_with($path, '/images/')) {
+            return asset(ltrim($path, '/'));
+        }
+        $rel = preg_replace('#^/?storage/#', '', $path);
+        return asset('storage/' . ltrim($rel, '/'));
     }
 }

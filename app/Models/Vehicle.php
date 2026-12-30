@@ -111,17 +111,31 @@ class Vehicle extends Model
     public function getImageUrlAttribute(): string
     {
         if ($this->primary_image) {
-            if (str_starts_with($this->primary_image, 'http')) {
-                // Convert local seeded absolute URLs to relative path so any port works cleanly
-                if (preg_match('#^https?://(localhost|127\.0\.0\.1)(:\d+)?(/images/.*)$#', $this->primary_image, $m)) {
-                    return asset(ltrim($m[3], '/'));
-                }
-                return $this->primary_image;
+            $path = trim($this->primary_image);
+            // Normalize legacy localhost / 127.0.0.1 absolute URLs to relative paths
+            if (preg_match('#^https?://(localhost|127\.0\.0\.1)(:\d+)?/(.*)$#i', $path, $m)) {
+                $path = ltrim($m[3], '/');
             }
-            if (str_starts_with($this->primary_image, 'images/') || str_starts_with($this->primary_image, '/images/')) {
-                return asset(ltrim($this->primary_image, '/'));
+            if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+                return $path;
             }
-            return asset('storage/' . ltrim($this->primary_image, '/'));
+            if (str_starts_with($path, 'images/') || str_starts_with($path, '/images/')) {
+                return asset(ltrim($path, '/'));
+            }
+            $rel = preg_replace('#^/?storage/#', '', $path);
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($rel)) {
+                return asset('storage/' . ltrim($rel, '/'));
+            }
+            // Safe fallback to matching real model WebP if uploaded file is missing
+            $fallbackModel = 'images/site/vehicles/' . \Illuminate\Support\Str::slug($this->name) . '.webp';
+            if (file_exists(public_path($fallbackModel))) {
+                return asset($fallbackModel);
+            }
+            return asset('storage/' . ltrim($rel, '/'));
+        }
+        $fallbackModel = 'images/site/vehicles/' . \Illuminate\Support\Str::slug($this->name) . '.webp';
+        if (file_exists(public_path($fallbackModel))) {
+            return asset($fallbackModel);
         }
         return asset('images/vehicle-placeholder.svg');
     }
