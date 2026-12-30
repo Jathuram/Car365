@@ -11,9 +11,11 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RolesAndPermissionsSeeder::class,
             SettingsAndCatalogSeeder::class,
+            WebsiteCmsSeeder::class,
+            ExtendedStorefrontSeeder::class,
         ]);
 
-        if (!app()->environment('production') || env('SEED_DEMO', false)) {
+        if (!app()->environment('production') || filter_var(env('SEED_DEMO', false), FILTER_VALIDATE_BOOLEAN)) {
             $this->call(DemoDataSeeder::class);
         }
     }
